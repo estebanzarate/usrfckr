@@ -13,8 +13,26 @@ import sys
 import unicodedata
 from pathlib import Path
 
+BANNER = """
+\u2566 \u2566\u2566\u2550\u2557\u2566  \u2554\u2550\u2557\u2554\u2550\u2557\u2566\u2554\u2550\u2566\u2550\u2557
+\u2551 \u2551\u2560\u2566\u255d\u2551  \u2560\u2563 \u2551  \u2560\u2569\u2557\u2560\u2566\u255d
+\u255a\u2550\u255d\u2569\u255a\u2550\u2569\u2550\u255d\u255a  \u255a\u2550\u255d\u2569 \u2569\u2569\u255a\u2550
+"""
+
+GREEN = "\033[92m"
+RED = "\033[91m"
+RESET = "\033[0m"
+BANNER_SPLIT = 9  # column where "USR" ends and "FCKR" begins
+
 EMAIL_RE = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
 USERNAME_LIKE_RE = re.compile(r"^[a-zA-Z0-9][a-zA-Z0-9._-]{1,63}$")
+
+
+def print_banner():
+    if not sys.stdout.isatty():
+        return
+    for line in BANNER.splitlines():
+        print(f"{GREEN}{line[:BANNER_SPLIT]}{RESET}{RED}{line[BANNER_SPLIT:]}{RESET}")
 
 
 def detect_line_format(line: str) -> str:
@@ -254,6 +272,8 @@ def list_rules():
 
 
 def main():
+    print_banner()
+
     parser = build_arg_parser()
     args = parser.parse_args()
 
